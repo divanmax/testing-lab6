@@ -108,7 +108,11 @@ test('T02 Поиск «ушн» возвращает точный набор ID'
   expect(expected.length).toBeGreaterThan(0);
   await p.getByPlaceholder('Найти товар').fill('ушн');
   await button(p,'Найти').click();
-  await expect.poll(async()=> (await catalog(p)).map(t=>t.id).sort()).toEqual(expected);
+  // При фильтрации карточки исчезают. Читаем все ID за один проход по DOM.
+  await expect.poll(() => p.locator('.product-card').evaluateAll(cards =>
+    cards.map(card => card.querySelector('a[href^="/products/"]')
+      ?.getAttribute('href')?.split('/').pop() ?? '').sort()
+  ), {timeout: 15000}).toEqual(expected);
 });
 
 test('T03 STUDENT10 ниже порога не уменьшает сумму',async({page:p})=>{
