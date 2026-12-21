@@ -115,7 +115,7 @@ test('T03 STUDENT10 ниже порога не уменьшает сумму',as
   const pair = find(await catalog(p),/наушник/i);
   await add(p,pair);
   await test.step('Одна пара дешевле 2000 рублей',async()=>{
-    expect(pair.price).toBeLessThan(200000);
+    expect(pair.price).toBeLessThan(199999);
     await cart(p,[pair]);
   });
   await test.step('После STUDENT10 скидка равна нулю',async()=>{
